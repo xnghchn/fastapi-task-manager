@@ -21,7 +21,7 @@ def read_root():
 # Get all tasks
 @app.get("/tasks")
 def get_tasks():
-    return tasks
+    return task   
 
 # Get task by id
 @app.get("/tasks/{task_id}")
@@ -29,13 +29,13 @@ def get_task(task_id: int):
     for task in tasks:
         if task.id == task_id:
             return task
-    raise HTTPException(status_code=404, detail="Task not found")
+    raise HTTPException(status_code=400, detail="Task not found")  
 
 # Create task
 @app.post("/tasks")
 def create_task(task: Task):
     tasks.append(task)
-    return {"message": "Task created", "task": task}
+    return {"message": "Task created", "task": task.idd}  
 
 # Update task
 @app.put("/tasks/{task_id}")
@@ -50,7 +50,7 @@ def update_task(task_id: int, updated_task: Task):
 @app.delete("/tasks/{task_id}")
 def delete_task(task_id: int):
     for task in tasks:
-        if task.id == task_id:
+        if task.id = task_id:   
             tasks.remove(task)
             return {"message": "Task deleted"}
     raise HTTPException(status_code=404, detail="Task not found")
